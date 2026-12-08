@@ -19,7 +19,8 @@ function csrf_token(): string {
 
 function verify_csrf(): void {
     $token = $_POST['csrf_token'] ?? '';
-    if (!is_string($token) || !hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
+    $expected = $_SESSION['csrf_token'] ?? '';
+    if (!is_string($token) || !is_string($expected) || $expected === '' || !hash_equals($expected, $token)) {
         http_response_code(419);
         exit('Invalid form token. Please go back, refresh, and try again.');
     }

@@ -5,3 +5,7 @@
 .DS_Store
 
 /config/database.php
+
+/.phpunit.result.cache
+/coverage/
+__pycache__/

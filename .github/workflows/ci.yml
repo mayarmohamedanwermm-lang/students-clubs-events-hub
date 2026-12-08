@@ -1,21 +1,33 @@
 name: CampusConnect CI
-
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
-
 jobs:
   testing:
     name: PHP Lint, Tests and Coverage
     runs-on: ubuntu-latest
-
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-test-only-password
+          MYSQL_ROOT_HOST: '%'
+          MYSQL_DATABASE: campusconnect_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost --silent"
+          --health-interval=10s --health-timeout=5s --health-retries=12
+    env:
+      CC_TEST_DB: campusconnect_test
+      CC_TEST_PASSWORD: ci-test-only-password
+      CC_COVERAGE_DIR: ${{ runner.temp }}/cc-http-coverage
+      XDEBUG_MODE: coverage
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
+      - uses: actions/checkout@v4
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -23,19 +35,50 @@ jobs:
           extensions: pdo, pdo_mysql, zip, mbstring
           coverage: xdebug
           tools: composer
-
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install dependencies
-        run: composer install --no-interaction --prefer-dist
-
-      - name: Run PHP Lint
         run: |
-          find . -name "*.php" -not -path "./vendor/*" -print0 | xargs -0 -n 1 php -l
-
+          composer install --no-interaction --prefer-dist
+          python -m pip install behave==1.3.3
+      - name: Initialize isolated MySQL database
+        run: |
+          test ! -e config/database.php
+          cp tests/http/test-database.php config/database.php
+          sed 's/students_clubs_hub/campusconnect_test/g' database/schema.sql | docker exec -i -e MYSQL_PWD="$CC_TEST_PASSWORD" '${{ job.services.mysql.id }}' mysql -uroot
+          php tests/http/seed.php
+      - name: Run PHP Lint
+        run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n 1 php -l
       - name: Run PHPUnit Tests and Coverage
-        run: vendor/bin/phpunit --coverage-text --coverage-html coverage
-
+        run: vendor/bin/phpunit --coverage-text --coverage-php "$RUNNER_TEMP/unit.cov.php"
+      - name: Run HTTP integration tests and Gherkin scenarios
+        run: |
+          mkdir -p "$CC_COVERAGE_DIR" "$RUNNER_TEMP/cc-sessions" "$RUNNER_TEMP/cc-features"
+          cp -R tests/http/steps "$RUNNER_TEMP/cc-features/steps"
+          cp docs/gherkin/*.feature "$RUNNER_TEMP/cc-features/"
+          php -d session.save_path="$RUNNER_TEMP/cc-sessions" -d auto_prepend_file="$PWD/tests/http/coverage-prepend.php" -d display_errors=0 -S 127.0.0.1:8765 -t public > "$RUNNER_TEMP/cc-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8765/about.php >/dev/null; then break; fi
+            sleep 1
+          done
+          python tests/http/smoke.py
+          PYTHONPATH="$PWD/tests/http" python -m behave --no-capture "$RUNNER_TEMP/cc-features"
+      - name: Combine coverage and check 80 percent requirement
+        run: php tests/http/merge-coverage.php "$RUNNER_TEMP/unit.cov.php" "$CC_COVERAGE_DIR" coverage
       - name: Upload Coverage Report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: coverage-report
           path: coverage/
+          if-no-files-found: warn
+      - name: Upload HTTP server log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: http-server-log
+          path: ${{ runner.temp }}/cc-server.log
+          if-no-files-found: ignore
