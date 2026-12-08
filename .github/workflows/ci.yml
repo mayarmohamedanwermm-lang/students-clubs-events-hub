@@ -1,4 +1,4 @@
-name: CampusConnect CI
+﻿name: CampusConnect CI
 on:
   push:
     branches: [main]
@@ -24,7 +24,7 @@ jobs:
     env:
       CC_TEST_DB: campusconnect_test
       CC_TEST_PASSWORD: ci-test-only-password
-      CC_COVERAGE_DIR: ${{ runner.temp }}/cc-http-coverage
+      CC_COVERAGE_DIR: /tmp/cc-http-coverage
       XDEBUG_MODE: coverage
     steps:
       - uses: actions/checkout@v4
@@ -82,3 +82,4 @@ jobs:
           name: http-server-log
           path: ${{ runner.temp }}/cc-server.log
           if-no-files-found: ignore
+
