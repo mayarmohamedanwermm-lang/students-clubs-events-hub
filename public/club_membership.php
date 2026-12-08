@@ -1,19 +1,42 @@
 <?php
+
 require_once __DIR__ . '/../config/bootstrap.php';
+require_once __DIR__ . '/../includes/membership.php';
+
 require_login();
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirect('clubs.php');
-verify_csrf();
-$clubId = filter_input(INPUT_POST, 'club_id', FILTER_VALIDATE_INT);
-if (!$clubId) { set_flash('Invalid club.'); redirect('clubs.php'); }
-$stmt = $pdo->prepare('SELECT id FROM memberships WHERE club_id=? AND user_id=?');
-$stmt->execute([$clubId,current_user()['id']]);
-if ($stmt->fetch()) {
-    $stmt = $pdo->prepare('DELETE FROM memberships WHERE club_id=? AND user_id=?');
-    $stmt->execute([$clubId,current_user()['id']]);
-    set_flash('You left the club.');
-} else {
-    $stmt = $pdo->prepare('INSERT INTO memberships (club_id,user_id) VALUES (?,?)');
-    $stmt->execute([$clubId,current_user()['id']]);
-    set_flash('You joined the club!');
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    redirect('clubs.php');
 }
+
+verify_csrf();
+
+$clubId = filter_input(
+    INPUT_POST,
+    'club_id',
+    FILTER_VALIDATE_INT
+);
+
+if (!$clubId || $clubId < 1) {
+    set_flash('Invalid club.');
+    redirect('clubs.php');
+}
+
+try {
+    $status = toggle_membership(
+        $pdo,
+        $clubId,
+        (int) current_user()['id']
+    );
+
+    set_flash(
+        $status === 'joined'
+        ? 'You joined the club!'
+        : 'You left the club.'
+    );
+
+} catch (Throwable $e) {
+    set_flash('Could not update club membership.');
+}
+
 redirect('clubs.php');
