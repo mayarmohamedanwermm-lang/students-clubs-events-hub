@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="vendor/autoload.php"
+         colors="true">
+
+    <testsuites>
+        <testsuite name="CampusConnect Tests">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+
+    <source>
+        <include>
+            <directory suffix=".php">includes</directory>
+            <directory suffix=".php">public</directory>
+            <directory suffix=".php">config</directory>
+        </include>
+        <exclude>
+            <file>config/database.example.php</file>
+        </exclude>
+    </source>
+
+</phpunit>
