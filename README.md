@@ -34,3 +34,10 @@ Log out and log back in.
 
 ## Important
 This is a development starter, not a production deployment. Before public release, configure HTTPS, secure database credentials, backups, email verification/password reset if required, and review authorization/security. Add automated tests and CI before calling the release v1.0.
+
+
+## Automated Testing
+
+The project uses PHPUnit for automated testing
+and GitHub Actions for continuous integration.
+
