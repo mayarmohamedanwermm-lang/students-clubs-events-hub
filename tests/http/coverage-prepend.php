@@ -4,7 +4,7 @@ require_once __DIR__ . '/../../vendor/autoload.php';
 
 $root = dirname(__DIR__, 2);
 
-$filter = new \SebastianBergmann\CodeCoverage\Filter;
+$filter = new \SebastianBergmann\CodeCoverage\Filter();
 
 foreach (['includes', 'public', 'config'] as $directory) {
 
@@ -16,18 +16,27 @@ foreach (['includes', 'public', 'config'] as $directory) {
     );
 
     foreach ($iterator as $file) {
-        if ($file->isFile() && $file->getExtension() === 'php') {
-            $filter->includeFile($file->getPathname());
+
+        if (!$file->isFile()) {
+            continue;
         }
+
+        if ($file->getExtension() !== 'php') {
+            continue;
+        }
+
+        $path = $file->getPathname();
+
+        if ($path === $root . '/config/database.example.php') {
+            continue;
+        }
+
+        $filter->includeFile($path);
     }
 }
 
-$filter->excludeFile(
-    $root . '/config/database.example.php'
-);
-
 $coverage = new \SebastianBergmann\CodeCoverage\CodeCoverage(
-    (new \SebastianBergmann\CodeCoverage\Driver\Selector)
+    (new \SebastianBergmann\CodeCoverage\Driver\Selector())
         ->forLineCoverage($filter),
     $filter
 );
