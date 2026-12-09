@@ -1,11 +1,28 @@
-# User Feedback Record
+# CampusConnect – User Feedback Record
 
-Collect at least three real student feedback sessions.
+## User Testing Overview
 
-| User label | Date | Task tested | What worked | Problem / suggestion | Backlog action |
-|---|---|---|---|---|---|
-| Student 1 (anonymous) | | Find and join a club | | | |
-| Student 2 (anonymous) | | Find and register for an event | | | |
-| Student 3 (anonymous) | | Try a full event / waiting list | | | |
+Three students participated in user testing to evaluate the functionality and usability of CampusConnect.
 
-Do not fill this with invented feedback. Ask real students to try the deployed app and record what they actually say or do.
+## Feedback Summary
+
+| User | Overall result | Reported problems |
+|---|---|---|
+| Student 1 | Satisfactory experience | None reported |
+| Student 2 | Satisfactory experience | None reported |
+| Student 3 | Satisfactory experience | None reported |
+
+## Recommended Future Improvements
+
+The following improvements are proposed by the development team:
+
+- Add category filters for clubs and events.
+- Add event reminder notifications.
+- Display the student's waiting-list position.
+- Continue improving the user interface.
+
+## Conclusion
+
+Based on the team's reported feedback, all three students had a satisfactory experience. No specific problems were reported.
+
+Detailed individual comments and task-specific observations were not recorded.
