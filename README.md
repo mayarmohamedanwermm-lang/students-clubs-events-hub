@@ -1,66 +1,105 @@
-# Students Clubs & Events Hub
+# CampusConnect - Students Clubs & Events Hub
 
-A PHP + MySQL web application for discovering university clubs, joining clubs, browsing events, and registering for events.
+A PHP and MySQL web application for discovering university clubs, joining clubs, browsing events, and registering for events.
+
 ## Live Deployment
 
 - Live Website: https://students-clubs-events-hub.onrender.com
 - Hosting: Render (Docker)
 - Database: TiDB Cloud (MySQL-compatible)
 - Backend: PHP 8.2
-- Security: TLS encrypted database connection
+- Database Connection: TLS encryption
+- Latest Release: v1.0.1
 
-All main MVP features have been manually tested on the live website.
 ## Requirements
+
 - PHP 8.1+
 - MySQL 8+
-- XAMPP (Apache + PHP + MySQL) recommended
+- XAMPP
 - Git
+- Composer for automated testing
 
-## Run locally with XAMPP
-1. Copy this folder into `C:\xampp\htdocs\students-clubs-events-hub`.
-2. Start Apache and MySQL from XAMPP.
-3. Open phpMyAdmin at `http://localhost/phpmyadmin`.
-4. Import `database/schema.sql`.
-5. Edit `config/database.php` if your MySQL username/password differ.
-6. Open `http://localhost/students-clubs-events-hub/public/`.
+## Run Locally with XAMPP
 
-## Demo accounts
-Register a normal student through the website. To make an admin, run:
-```sql
-UPDATE users SET role = 'admin' WHERE email = 'your-email@example.com';
-```
-Log out and log back in.
+1. Copy the project into the XAMPP htdocs folder.
+2. Start Apache and MySQL.
+3. Open phpMyAdmin.
+4. Import database/schema.sql.
+5. Copy config/database.example.php to config/database.php.
+6. Configure your local database credentials.
+7. Open the project through localhost.
 
-## Implemented starter MVP
-- Student registration, login and logout
-- Password hashing, PDO prepared statements and CSRF tokens
-- Browse clubs and join/leave clubs
-- Browse events and register/cancel
-- Capacity enforcement and waiting-list promotion in a database transaction
-- Admin event creation
-- Responsive basic UI
+## Demo Accounts
 
-## Important
-This is a development starter, not a production deployment. Before public release, configure HTTPS, secure database credentials, backups, email verification/password reset if required, and review authorization/security. Add automated tests and CI before calling the release v1.0.
+Register a student account through the website.
+An authorized database administrator can assign the admin role to a dedicated demo account.
 
+Log out and log back in after changing the role.
 
-## Automated Testing
+## Implemented MVP Features
 
-The project uses PHPUnit for automated testing
-and GitHub Actions for continuous integration.
+- Student registration, login and logout.
+- Password hashing and CSRF protection.
+- PDO prepared statements.
+- Browse and search student clubs.
+- Join and leave clubs.
+- Browse and search events.
+- Register and cancel event registrations.
+- Prevent duplicate registrations.
+- Event capacity enforcement.
+- Automatic waiting-list promotion.
+- Admin event creation.
+- Student dashboard.
+- Responsive user interface.
+
+## Automated Testing and CI
+
+The project uses PHPUnit, HTTP integration tests,
+Gherkin scenarios and GitHub Actions.
 
 ## Final Testing Results
 
-- PHPUnit: 39 tests passed.
+- PHPUnit: 39 passing tests.
 - Assertions: 73 passed.
 - Gherkin: 5 scenarios and 17 steps passed.
+- HTTP integration: 154 requests.
 - Reported combined code coverage: 98.61%.
+- GitHub Actions: Successful.
 - All four MVP epics verified locally.
-- Admin authorization verified.
+- Main application features manually tested on Render.
+- Admin event creation verified.
 - Automatic waiting-list promotion verified.
-- Public deployment security review is pending.
+
+## Security
+
+- Password hashing.
+- Prepared SQL statements.
+- CSRF protection.
+- Role-based authorization.
+- TLS database connection.
+- Database credentials stored in environment variables.
+
+A full production security audit is outside the current project scope.
+
 ## Project Management
 
-- Jira: 20 completed user stories across four MVP epics.
-- All 37 work items have assigned team members.
-- GitHub release: v1.0.
+- Jira: 20 user stories across four MVP epics.
+- Four development sprints.
+- 37 assigned work items.
+- Sprint goals and velocity reporting.
+- Definition of Done.
+- Sprint 4 retrospective.
+- User feedback documentation.
+- AI usage log.
+
+## Releases
+
+- v1.0: First official release.
+- v1.0.1: Final deployment release.
+
+## Team
+
+- Fady Adel - Scrum Master
+- Lydia Meshil - Product Owner
+- Mayar Mohamed - Developer
+- Anas Nameer - Developer
