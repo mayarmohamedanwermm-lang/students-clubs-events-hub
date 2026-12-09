@@ -1,57 +1,98 @@
 # CampusConnect – Sprint 4 Retrospective
 
-**Review prepared:** December 9, 2026  
+**Project:** Students Clubs & Events Hub  
+**Project Start Date:** November 24, 2026  
+**Development End Date:** December 8, 2026  
+**Retrospective Preparation Date:** December 9, 2026  
+**Submission Date:** December 10, 2026  
 **Sprint:** Sprint 4 – Registration & Final Testing  
-**Meeting date and attendees:** To be confirmed by the team.  
-**Status:** Draft for team review.
+**Meeting Date:** To be confirmed  
+**Status:** Pending team approval.
 
-## 1. Sprint Goal
+## 1. Team Members
 
-Complete event registration, waiting-list management, automated testing, continuous integration, deployment and preparation for the final release.
+- Mayar Mohamed – Developer
+- Anas Nameer – Developer
+- Fady Adel – Scrum Master
+- Lydia Meshil – Product Owner
 
-## 2. What Went Well?
+## 2. Sprint Goal
 
-- Event registration and cancellation were implemented.
+Complete event registration, cancellation, waiting-list management, automated testing, continuous integration, deployment and final release preparation.
+
+## 3. What Went Well?
+
+- Event registration and cancellation were successfully implemented.
+- Duplicate event registrations are prevented.
 - Automatic waiting-list promotion was implemented.
-- All 39 unit tests passed.
+- Student authentication and account creation were tested.
+- Club membership functionality was tested.
 - HTTP and MySQL integration tests were successfully executed.
 - All five Gherkin scenarios and 17 steps passed.
 - Reported combined code coverage reached 98.61%, exceeding the required 80%.
 - GitHub Actions CI pipeline completed successfully.
-- GitHub release v1.0 was created.
+- GitHub release v1.0 was published.
 - The application was deployed using InfinityFree hosting.
+- Three students tested the application with satisfactory overall results, as reported by the team.
+- Project documentation was updated.
 
-## 3. What Did Not Go Well?
+## 4. What Did Not Go Well?
 
-- Initial code coverage was only 15.84%.
+- Initial code coverage was below the required threshold.
 - HTTP integration testing initially produced HTTP 500 errors.
-- Coverage library compatibility issues caused failed CI executions.
-- Deployment encountered intermittent Google Safe Browsing warnings.
-- Sprint activity was not recorded consistently in Jira during earlier development.
-- Individual team contributions require further verification.
+- Coverage compatibility issues caused failed CI executions.
+- Google Safe Browsing displayed a security warning for the deployed website.
+- Earlier sprint activity was not consistently recorded in Jira.
+- Sprint 2 velocity showed zero because its stories were completed before sprint activation.
+- Individual GitHub contributions required additional coordination.
 
-## 4. Lessons Learned
+## 5. Lessons Learned
 
 - Automated testing should begin earlier in development.
-- Integration tests are important for verifying database operations and complete user workflows.
+- Integration testing is important for verifying database operations.
 - Library compatibility should be checked before updating CI configurations.
 - Deployment and security checks should start before the submission deadline.
-- Jira tasks and sprint progress should be updated continuously.
+- Jira issues and sprint progress should be updated continuously.
+- Team members should regularly commit their individual contributions.
+- User feedback should be collected throughout development.
 
-## 5. Proposed Action Items
+## 6. Action Items
 
-| Action | Proposed Owner | Target Date | Status |
+| Action | Owner | Target Date | Status |
 |---|---|---|---|
 | Maintain automated CI testing | Development Team | Dec 10, 2026 | Implemented |
 | Maintain coverage above 80% | Development Team | Dec 10, 2026 | Implemented |
 | Resolve deployment security warning | Development Team | Dec 10, 2026 | In Progress |
 | Improve Jira progress tracking | Scrum Master | Dec 10, 2026 | In Progress |
-| Collect feedback from three users | Product Owner | Dec 10, 2026 | Pending |
-| Verify individual GitHub contributions | All Team Members | Dec 10, 2026 | Pending |
-| Complete final project documentation | All Team Members | Dec 10, 2026 | In Progress |
+| Collect feedback from three users | Product Owner | Dec 10, 2026 | Collected – details pending |
+| Verify individual GitHub contributions | All Team Members | Dec 10, 2026 | In Progress |
+| Generate Burndown Report | Scrum Master | Dec 10, 2026 | Completed |
+| Review Velocity Report | Scrum Master | Dec 10, 2026 | In Progress |
+| Complete final documentation | All Team Members | Dec 10, 2026 | In Progress |
+| Prepare final demonstration | All Team Members | Dec 10, 2026 | In Progress |
 
-## 6. Conclusion
+## 7. Sprint Performance
 
-The project achieved significant progress in functionality, automated testing and release preparation. Remaining priorities include deployment security verification, user feedback, individual contribution verification and final documentation.
+- Four MVP epics were organized in Jira.
+- Twenty user stories were created with Given-When-Then acceptance criteria.
+- Four sprints were configured with sprint goals.
+- Story points were assigned to estimate work.
+- Sprint 4 Burndown Report was generated.
+- Velocity reporting was enabled following the administrative closure of Sprint 2.
+- Final Sprint 4 velocity remains pending sprint completion.
 
-The team should review and approve these findings and action items during the retrospective meeting.
+The project development period and recorded Jira sprint dates differ because sprint activity was not consistently tracked during earlier development.
+
+## 8. Conclusion
+
+CampusConnect achieved significant progress in functionality, automated testing, software quality and release preparation.
+
+The reported combined code coverage reached 98.61%, and all five Gherkin scenarios passed successfully.
+
+The remaining priorities include resolving the deployment security warning, verifying individual contributions, completing documentation and preparing the final demonstration.
+
+## 9. Team Approval
+
+**Attendees:** To be confirmed based on the actual retrospective meeting.
+
+**Approval Status:** Pending confirmation by the team.
