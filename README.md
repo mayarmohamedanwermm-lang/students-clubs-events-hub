@@ -41,3 +41,13 @@ This is a development starter, not a production deployment. Before public releas
 The project uses PHPUnit for automated testing
 and GitHub Actions for continuous integration.
 
+## Final Testing Results
+
+- PHPUnit: 39 tests passed.
+- Assertions: 73 passed.
+- Gherkin: 5 scenarios and 17 steps passed.
+- Reported combined code coverage: 98.61%.
+- All four MVP epics verified locally.
+- Admin authorization verified.
+- Automatic waiting-list promotion verified.
+- Public deployment security review is pending.
