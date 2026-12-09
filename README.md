@@ -51,3 +51,8 @@ and GitHub Actions for continuous integration.
 - Admin authorization verified.
 - Automatic waiting-list promotion verified.
 - Public deployment security review is pending.
+## Project Management
+
+- Jira: 20 completed user stories across four MVP epics.
+- All 37 work items have assigned team members.
+- GitHub release: v1.0.
