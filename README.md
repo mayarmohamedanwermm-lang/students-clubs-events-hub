@@ -1,7 +1,15 @@
 # Students Clubs & Events Hub
 
 A PHP + MySQL web application for discovering university clubs, joining clubs, browsing events, and registering for events.
+## Live Deployment
 
+- Live Website: https://students-clubs-events-hub.onrender.com
+- Hosting: Render (Docker)
+- Database: TiDB Cloud (MySQL-compatible)
+- Backend: PHP 8.2
+- Security: TLS encrypted database connection
+
+All main MVP features have been manually tested on the live website.
 ## Requirements
 - PHP 8.1+
 - MySQL 8+
